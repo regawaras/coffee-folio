@@ -1,4 +1,4 @@
-/* Coffee Obsidian Themes by @regawaras - 1.1.0 */
+/* Coffee Obsidian Themes by @regawaras - 1.1.1 */
 
 /* Coffee Color Variables */
 :root {
@@ -325,7 +325,7 @@ body {
 
 /* Primary Tab Line Highlight =================================================================== */
 /* Inspired from: Cyber Glow Obsidian Themes | https://github.com/ArtexJay/Obsidian-CyberGlow */
-body:not(.line-active-disable) .markdown-source-view .cm-scroller .cm-line.cm-active:not(:has(.mk-note-footer, .mk-floweditor-container)) {
+body:not(.line-active-disable) .markdown-source-view .cm-scroller .cm-line.cm-active {
   background: var(--background-secondary);
   border-radius: var(--radius-s);
   border-image-slice: 1;
@@ -406,7 +406,6 @@ body:not(.line-active-disable) .markdown-source-view .cm-scroller .cm-line.cm-ac
 
 /* Prompt ======================================================================================= */
 .prompt {
-  background: var(--background-secondary);
   background: color-mix(in srgb, var(--background-secondary) 88%, transparent);
   backdrop-filter: blur(9px) saturate(120%);
   border-image-slice: 1;
@@ -660,7 +659,6 @@ ul > li::marker,
 .markdown-preview-view ul li,
 .markdown-preview-view ol li {
   text-align: justify;
-  text-justify: inter-word;
 }
 
 /* Source View and Live Preview */
@@ -671,7 +669,6 @@ ul > li::marker,
 
 .markdown-source-view.mod-cm6 .cm-line {
   text-align: justify;
-  text-justify: inter-word;
 }
 
 /* Accessibility & Motion (1.1.0) =============================================================== */
@@ -681,10 +678,10 @@ ul > li::marker,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .list-bullet:after,
-  .suggestion-item,
-  .nav-file-title {
-    transition: none !important;
+  body .list-bullet:after,
+  body .suggestion-item,
+  body .nav-file-title {
+    transition: none;
   }
 }
 
@@ -703,8 +700,7 @@ ul > li::marker,
   ul li,
   ol li {
     text-align: justify;
-    text-justify: inter-word;
-    text-indent: 2em;
+    padding-left: 2em;
     line-height: 2;
     margin: 0px 55px 0.5em 55px;
     margin-right: 0.3in;
@@ -714,8 +710,7 @@ ul > li::marker,
   code {
     tab-size: 4;
     text-align: justify;
-    text-justify: inter-word;
-    text-indent: 2em;
+    padding-left: 2em;
     line-height: 2;
     margin: 0px 55px 0.5em 55px;
     padding-bottom: 0.5em;
@@ -725,8 +720,7 @@ ul > li::marker,
     font-family: "Times New Roman", Times, serif;
     font-size: 16px;
     text-align: justify;
-    text-justify: inter-word;
-    text-indent: 2em;
+    padding-left: 2em;
     line-height: 1.5;
     padding-bottom: 0.5em;
     margin-bottom: 0.5em;
