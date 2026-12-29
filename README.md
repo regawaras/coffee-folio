@@ -84,6 +84,25 @@ Coffee Folio pairs warm espresso-to-luwak color palettes with literary serif typ
 
 ## Changelog
 
+### `1.1.1` *(CSS lint cleanup)* *(from `1.1.0`)*
+
+#### Fixed & Cleaned Up
+- **Obsidian CSS lint compliance:**
+  - Removed `:not(:has(.mk-note-footer, .mk-floweditor-container))` from the active line highlight selector to avoid `:has` performance warnings.
+  - Removed the duplicate `background` fallback inside `.prompt`, keeping `color-mix(...)`.
+  - Removed all five `text-justify: inter-word;` declarations unsupported by Obsidian `1.11.4`.
+  - Replaced `transition: none !important;` in `@media (prefers-reduced-motion: reduce)` with higher-specificity `body` selectors.
+  - Replaced `text-indent: 2em;` inside `@media print` (`ul li, ol li`, `code`, `p`) with `padding-left: 2em;` to resolve partial-support warnings.
+- Removed invalid `@import "pdf-print.js";` declaration.
+- Fixed `@media print` nesting so `ul li, ol li` styles sit outside `@page` and removed the broken nested comment.
+- Fixed CSS syntax errors: missing `:` on light-mode `--table-row-alt-background`, stray `;` on light-mode `--tag-background`, stray `x` in `input.prompt-input`, `1x solid` → `1px solid` on `.prompt`, `var(text-accent)` → `var(--text-accent)`, and `--var(--crema)` → `var(--crema)` in Graph View.
+- Fixed variable typos: `--nav-indetation-guide-color` → `--nav-indentation-guide-color`, `--background-seconds-alt` → `--background-secondary-alt`, and `--code-background-hver` → `--code-background-hover`.
+- Replaced undefined variables (`--background-settings`, `--background-settings-2`, `--accent`) with valid theme tokens.
+- Removed invalid color values assigned to `--table-header-font`, dropped empty declarations (`--font-text-theme`, `--hr-line-offset`, `--table-column-alt-background`), and removed the duplicate `--link-decoration-hover` rule in Light Mode.
+- Corrected gradient color stop order on custom `hr` dividers so both sides fade symmetrically around the center emblem.
+- Closed the unclosed `/* Fonts` comment block and deduplicated repeated `body` inline SVG declarations.
+- Improved contrast and semantic accuracy: readable light-mode tags (`--moccacino` on `--milk-foam`), readable `.tree-item-self.is-clickable:hover` text (`--text-normal`), light-mode success color (`--red-robusta-beans` → `--dark-green-beans`), and visible modal backdrop cover (`0.25` opacity).
+
 ### `1.1.0` *(from `1.0.2`)*
 
 #### Added & Improved
